@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Маргарита & Константин — приглашение</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f1ea;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #222;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fffdf9;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    }
+
+    .invite {
+      width: 100%;
+      background: #fffdf9;
+    }
+
+    .invite img {
+      width: 100%;
+      display: block;
+    }
+
+    .form-section {
+      background: #330F0F;
+      padding: 70px 24px 80px;
+      border-top: 1px solid rgba(218, 184, 183, 0.35);
+      color: #DAB8B7;
+    }
+
+    .form-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin: 0 0 45px;
+      text-transform: uppercase;
+      color: #DAB8B7;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(218, 184, 183, 0.75);
+      margin-bottom: 42px;
+    }
+
+    .group {
+      margin-bottom: 32px;
+    }
+
+    .main-label {
+      display: block;
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      color: #DAB8B7;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid #DAB8B7;
+      padding: 17px 18px;
+      font-size: 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      outline: none;
+      background: transparent;
+      color: #DAB8B7;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: rgba(218, 184, 183, 0.55);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #DAB8B7;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: #DAB8B7;
+      flex-shrink: 0;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 180px;
+      height: 60px;
+      margin: 45px auto 0;
+      background: transparent;
+      border: 1px solid #DAB8B7;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      color: #DAB8B7;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background: #DAB8B7;
+      color: #330F0F;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      border: 1px solid #DAB8B7;
+      padding: 35px 25px;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-top: 30px;
+      color: #DAB8B7;
+    }
+
+    .map-link {
+      display: block;
+      margin: 34px auto 0;
+      text-align: center;
+      color: #DAB8B7;
+      font-size: 15px;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        box-shadow: none;
+      }
+
+      .form-section {
+        padding: 55px 20px 70px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .main-label {
+        font-size: 18px;
+      }
+
+      .option {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- САМО ПРИГЛАШЕНИЕ -->
+  <section class="invite">
+    <!-- файл invite.jpg должен лежать рядом с index.html -->
+    <img src="invite.jpg" alt="Приглашение на свадьбу Маргариты и Константина">
+  </section>
+
+  <!-- АНКЕТА СНИЗУ -->
+  <section class="form-section">
+    <div class="form-inner">
+
+      <h1>Анкета</h1>
+
+
+
+      <!-- 
+        В action вставь ссылку Google Apps Script.
+        Например:
+        action="https://script.google.com/macros/s/AKfycbx.../exec"
+      -->
+      <form 
+        id="guestForm"
+        action="https://script.google.com/macros/s/AKfycbw_nVN-TRnSAxPPQKmyMxgjv3-_-2rWkBbKlXDBnsQbOkgGiOsBcrQoX6UrJuEYGLqW7g/exec"
+        method="POST"
+        target="hiddenFrame"
+        onsubmit="submitted = true;"
+      >
+
+        <div class="group">
+          <label class="main-label">Напишите, пожалуйста, Ваши ФИО</label>
+          <input 
+            type="text" 
+            name="fio" 
+            placeholder="Ваши ФИО" 
+            required
+          >
+        </div>
+
+        <div class="group">
+          <label class="main-label">Сможете ли присутствовать на нашем торжестве?</label>
+
+          <label class="option">
+            <input type="radio" name="attendance" value="Я с удовольствием приду" required>
+            Я с удовольствием приду
+          </label>
+
+          <label class="option">
+            <input type="radio" name="attendance" value="К сожалению, не смогу присутствовать">
+            К сожалению, не смогу присутствовать
+          </label>
+        </div>
+
+        <div class="group">
+          <label class="main-label">Что предпочитаете из напитков?</label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Красное вино">
+            Красное вино
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Белое вино">
+            Белое вино
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Шампанское">
+            Шампанское
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Водка">
+            Водка
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Виски">
+            Виски
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Коньяк">
+            Коньяк
+          </label>
+
+          <label class="option">
+            <input type="checkbox" name="drinks" value="Не пью алкоголь">
+            Не пью алкоголь
+          </label>
+        </div>
+
+        <div class="group">
+          <label class="main-label">Комментарий или пожелания</label>
+          <textarea 
+            name="comment" 
+            placeholder="Например: аллергии, особенности питания, вопросы..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Отправить</button>
+
+      </form>
+
+      <iframe 
+        name="hiddenFrame" 
+        style="display:none;" 
+        onload="if(submitted){showSuccess();}"
+      ></iframe>
+
+      <div class="success" id="successMessage">
+        Спасибо!  
+        <br>
+        Ваш ответ отправлен.
+        <br>
+        До встречи на свадьбе!
+      </div>
+
+      <a 
+        class="map-link" 
+        href="https://yandex.ru/maps/?text=Сатурн%20Советская%20площадь%204%20Александров" 
+        target="_blank"
+      >
+        Открыть карту
+      </a>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+  let submitted = false;
+
+  function showSuccess() {
+    document.getElementById('guestForm').style.display = 'none';
+    document.getElementById('successMessage').style.display = 'block';
+    submitted = false;
+  }
+</script>
+
+</body>
+</html>
